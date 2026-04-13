@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker</title>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("uiTheme") || "light";
+        document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <style>
+    html { background: #f4f6f8; color-scheme: light; }
+    html[data-theme="dark"] { background: #0f1720; color-scheme: dark; }
+    body { margin: 0; background: transparent; color: inherit; visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/docker.css">
+</head>
+<body data-page="docker">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Docker</p>
+          <h1>容器与文件传输</h1>
+        </div>
+      </header>
+      <section class="panel toolbar">
+        <select id="dockerHostSelect"></select>
+        <button id="loadDockerBtn">刷新 Docker 信息</button>
+        <label class="docker-filter-toggle">
+          <input id="hideK8sDockerCheckbox" type="checkbox" checked>
+          <span>隐藏 k8s 相关容器和镜像</span>
+        </label>
+      </section>
+      <section class="grid docker-grid">
+        <article class="panel docker-ops-panel">
+          <div class="panel-header-row">
+            <h2>容器操作</h2>
+            <span class="muted" id="dockerSelectedContainerLabel">未选择容器</span>
+          </div>
+          <div class="stack docker-ops-stack">
+            <div class="toolbar compact-toolbar">
+              <input id="containerPathInput" value="/" placeholder="容器内路径，比如 /tmp 或 /app/config.yaml">
+              <button id="openContainerDirBtn" class="ghost-button">打开目录</button>
+              <button id="upContainerDirBtn" class="ghost-button">上级</button>
+              <button id="inspectContainerPathBtn" class="ghost-button">检查路径</button>
+              <button id="downloadContainerPathBtn">下载到本机</button>
+            </div>
+            <div class="toolbar compact-toolbar">
+              <input id="containerUploadDirInput" value="/tmp" placeholder="上传目标目录，比如 /tmp">
+              <button id="containerUploadBtn" class="ghost-button">上传本机文件</button>
+              <button id="openContainerTerminalBtn" class="ghost-button">进入容器终端</button>
+            </div>
+            <input id="containerUploadInput" type="file" hidden>
+            <div id="containerTransferStatus" class="muted docker-status">选择容器后可检查路径、下载或上传。</div>
+            <div id="containerInspectResult" class="docker-inspect list-card">还没有检查结果。</div>
+            <div class="docker-browser-grid">
+              <div class="docker-browser-list">
+                <div class="panel-header-row">
+                  <h3>容器文件</h3>
+                  <button id="downloadSelectedContainerEntryBtn" class="ghost-button">下载当前项</button>
+                </div>
+                <div id="containerFileEntries" class="docker-file-entries"></div>
+              </div>
+              <div class="docker-browser-preview">
+                <div class="panel-header-row">
+                  <h3>文件预览</h3>
+                  <span class="muted">单击文件预览，双击目录进入</span>
+                </div>
+                <pre id="containerFilePreview" class="docker-file-preview">选择一个容器和路径后，这里会显示文件内容预览。</pre>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="grid two-columns">
+        <article class="panel">
+          <h2>镜像列表</h2>
+          <div id="imageTable"></div>
+        </article>
+        <article class="panel">
+          <h2>容器列表</h2>
+          <div id="containerTable"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/docker.js"></script>
+</body>
+</html>

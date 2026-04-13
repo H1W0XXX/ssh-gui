@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文件管理</title>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("uiTheme") || "light";
+        document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <style>
+    html { background: #f4f6f8; color-scheme: light; }
+    html[data-theme="dark"] { background: #0f1720; color-scheme: dark; }
+    body { margin: 0; background: transparent; color: inherit; visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/files.css">
+</head>
+<body data-page="files">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">远端文件</p>
+          <h1>目录浏览与文本预览</h1>
+        </div>
+      </header>
+      <section class="panel toolbar">
+        <select id="fileHostSelect"></select>
+        <input id="filePathInput" value="/root" placeholder="输入远端路径">
+        <button id="loadDirBtn">读取目录</button>
+      </section>
+      <section id="fileFavoritePaths" class="panel toolbar favorite-paths" hidden></section>
+      <section class="grid two-columns">
+        <article class="panel">
+          <h2>目录项</h2>
+          <div id="fileEntries"></div>
+        </article>
+        <article class="panel">
+          <h2>文本内容</h2>
+          <pre id="fileContent" class="code-view">请选择一个文本文件</pre>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/files.js"></script>
+</body>
+</html>

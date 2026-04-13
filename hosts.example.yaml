@@ -1,0 +1,27 @@
+- name: "示例私钥主机"
+  host: "192.168.1.10"
+  port: 22
+  lanHost: "10.0.0.10"
+  lanPort: 22
+  user: "root"
+  auth: "private_key"
+  keyPath: 'C:\Users\YourName\.ssh\id_ed25519'
+  password: ""
+
+- name: "示例密码主机"
+  host: "203.0.113.20"
+  port: 22
+  user: "ubuntu"
+  auth: "password"
+  keyPath: ""
+  password: "请改成你自己的密码"
+
+- name: "示例跳板/LAN 主机"
+  host: "198.51.100.30"
+  port: 10022
+  lanHost: "172.16.10.8"
+  lanPort: 22
+  user: "admin"
+  auth: "private_key"
+  keyPath: 'D:\ssh\jump\jump.key'
+  password: ""

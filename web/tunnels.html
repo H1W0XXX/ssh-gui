@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隧道</title>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("uiTheme") || "light";
+        document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <style>
+    html { background: #f4f6f8; color-scheme: light; }
+    html[data-theme="dark"] { background: #0f1720; color-scheme: dark; }
+    body { margin: 0; background: transparent; color: inherit; visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/tunnels.css">
+</head>
+<body data-page="tunnels">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">SSH 隧道</p>
+          <h1>本地监听与远端监听</h1>
+        </div>
+      </header>
+      <section class="panel tunnel-example-panel">
+        <div class="panel-header-row">
+          <h2>常见例子</h2>
+          <span class="muted">直接按你的两个场景写好了，也能一键套用到下方表单</span>
+        </div>
+        <div class="tunnel-example-grid">
+          <article class="list-card tunnel-example-card">
+            <div class="tunnel-example-head">
+              <strong>远端访问你本机的 `python -m http.server 2888`</strong>
+              <button
+                class="ghost-button"
+                data-template="remote"
+                data-name="远端访问本机 2888"
+                data-listen="127.0.0.1:3888"
+                data-target="127.0.0.1:2888"
+              >
+                套用到表单
+              </button>
+            </div>
+            <p class="muted">你本机先启动 `python -m http.server 2888`，然后让远端机器通过 SSH 访问它。</p>
+            <div class="tunnel-diagram">
+              <div class="tunnel-node">
+                <span class="tunnel-node-title">远端机器</span>
+                <strong>监听 127.0.0.1:3888</strong>
+              </div>
+              <div class="tunnel-arrow">
+                <span>SSH -R</span>
+                <span class="tunnel-arrow-line"></span>
+              </div>
+              <div class="tunnel-node tunnel-node-local">
+                <span class="tunnel-node-title">本机</span>
+                <strong>目标 127.0.0.1:2888</strong>
+              </div>
+            </div>
+            <pre class="tunnel-example-code">方向：远端监听 -> 本地目标 (-R)
+远端监听地址：127.0.0.1:3888
+本地目标地址：127.0.0.1:2888</pre>
+          </article>
+
+          <article class="list-card tunnel-example-card">
+            <div class="tunnel-example-head">
+              <strong>本机访问远端的 `python3 -m http.server 3888`</strong>
+              <button
+                class="ghost-button"
+                data-template="local"
+                data-name="本机访问远端 3888"
+                data-listen="127.0.0.1:2888"
+                data-target="127.0.0.1:3888"
+              >
+                套用到表单
+              </button>
+            </div>
+            <p class="muted">远端先启动 `python3 -m http.server 3888`，然后你本机通过 SSH 访问它。</p>
+            <div class="tunnel-diagram">
+              <div class="tunnel-node tunnel-node-local">
+                <span class="tunnel-node-title">本机</span>
+                <strong>监听 127.0.0.1:2888</strong>
+              </div>
+              <div class="tunnel-arrow">
+                <span>SSH -L</span>
+                <span class="tunnel-arrow-line"></span>
+              </div>
+              <div class="tunnel-node">
+                <span class="tunnel-node-title">远端机器</span>
+                <strong>目标 127.0.0.1:3888</strong>
+              </div>
+            </div>
+            <pre class="tunnel-example-code">方向：本地监听 -> 远端目标 (-L)
+本地监听地址：127.0.0.1:2888
+远端目标地址：127.0.0.1:3888</pre>
+          </article>
+        </div>
+      </section>
+      <section class="panel tunnel-form-panel">
+        <div class="panel-header-row">
+          <h2>新建隧道</h2>
+          <span class="muted" id="tunnelDirectionHint">本地监听 -> 远端目标</span>
+        </div>
+        <div class="tunnel-form-grid">
+          <label class="tunnel-field">
+            <span>主机</span>
+            <select id="tunnelHostSelect"></select>
+          </label>
+          <label class="tunnel-field">
+            <span>方向</span>
+            <select id="tunnelDirectionSelect">
+              <option value="local">本地监听 -> 远端目标 (-L)</option>
+              <option value="remote">远端监听 -> 本地目标 (-R)</option>
+            </select>
+          </label>
+          <label class="tunnel-field">
+            <span>名称</span>
+            <input id="tunnelNameInput" placeholder="比如：本地 8080 到远端 80">
+          </label>
+          <label class="tunnel-field">
+            <span id="tunnelListenLabel">本地监听地址</span>
+            <input id="tunnelListenAddrInput" value="127.0.0.1:8080" placeholder="host:port 或 port">
+          </label>
+          <label class="tunnel-field">
+            <span id="tunnelTargetLabel">远端目标地址</span>
+            <input id="tunnelTargetAddrInput" value="127.0.0.1:80" placeholder="host:port 或 port">
+          </label>
+        </div>
+        <div id="tunnelWarning" class="tunnel-warning" hidden></div>
+        <div class="toolbar compact-toolbar tunnel-actions">
+          <button id="createTunnelBtn">新建隧道</button>
+          <span class="muted" id="tunnelStatusText">支持本地映射到远端，也支持远端映射到本地。</span>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>当前隧道</h2>
+        <div id="tunnelList" class="stack"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/tunnels.js"></script>
+</body>
+</html>

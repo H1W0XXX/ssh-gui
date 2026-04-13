@@ -1,0 +1,385 @@
+.terminal-toolbar {
+  flex-wrap: wrap;
+}
+
+.terminal-toolbar input {
+  min-width: 220px;
+}
+
+.terminal-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0 2px;
+  align-self: center;
+}
+
+#terminalHighlightToggle {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  max-width: 16px;
+  flex: 0 0 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.terminal-toggle input {
+  width: auto;
+  margin: 0;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.terminal-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.file-panel {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.panel-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.compact-toolbar {
+  margin-bottom: 0;
+}
+
+.compact-toolbar button {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.favorite-paths {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.favorite-paths::before {
+  content: "收藏路径";
+  color: var(--muted);
+  font-size: 12px;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.file-transfer-status {
+  min-height: 20px;
+}
+
+.file-entries {
+  display: grid;
+  gap: 8px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+.file-entry {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-alt);
+}
+
+.file-entry.active {
+  border-color: rgba(15, 108, 189, 0.45);
+  background: var(--accent-soft);
+}
+
+.file-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.file-entry-title {
+  min-width: 0;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-entry-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-entry button {
+  padding: 6px 9px;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+
+.file-preview {
+  padding: 14px;
+}
+
+.file-preview h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.file-preview-body {
+  min-height: 200px;
+  max-height: 260px;
+  overflow: auto;
+  margin-top: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.terminal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.terminal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel-alt);
+  font-size: 13px;
+}
+
+.terminal-tab.active {
+  background: var(--accent-soft);
+  border-color: rgba(15, 108, 189, 0.3);
+}
+
+.terminal-tab button {
+  padding: 4px 7px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.terminal-frame {
+  position: relative;
+  min-height: 620px;
+  height: 620px;
+  border-radius: 0;
+  border: 1px solid #213448;
+  background: linear-gradient(180deg, #0f1720, #16222f);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.terminal-stage {
+  position: absolute;
+  inset: 0;
+  padding: 10px 8px;
+  box-sizing: border-box;
+}
+
+.terminal-session {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.terminal-session.active {
+  display: block;
+}
+
+.terminal-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9fb3c8;
+}
+
+.terminal-session .xterm {
+  height: 100%;
+}
+
+.terminal-session .xterm-viewport {
+  overflow-y: auto !important;
+}
+
+.metrics-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.metric-card strong {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 40px;
+  font-size: 24px;
+  margin-top: 8px;
+}
+
+.metric-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.metric-card-control select {
+  width: auto;
+  min-width: 128px;
+  max-width: 168px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.metric-card-dual {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.metric-card-dual-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.metric-card-dual-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.metric-card-strong-inline {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: auto;
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.metric-card-chart {
+  margin-top: 8px;
+}
+
+.sparkline {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+.metric-card-chart-label {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.terminal-monitor-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.terminal-monitor-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.terminal-monitor-controls {
+  margin-bottom: 0;
+  gap: 10px;
+}
+
+.terminal-monitor-controls select {
+  width: auto;
+  min-width: 150px;
+  max-width: 190px;
+}
+
+.gpu-section {
+  margin-top: 4px;
+}
+
+.gpu-metric-stack {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.gpu-metric-line {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.gpu-metric-util {
+  color: #0f6cbd;
+}
+
+.gpu-metric-memory {
+  color: #c26a00;
+}
+
+@media (max-width: 960px) {
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .terminal-monitor-controls {
+    width: 100%;
+  }
+
+  .terminal-monitor-controls select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .metric-card-head,
+  .metric-card-dual-line {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .metric-card-control,
+  .metric-card-control select {
+    width: 100%;
+    max-width: none;
+  }
+}

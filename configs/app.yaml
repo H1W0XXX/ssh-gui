@@ -1,0 +1,13 @@
+server:
+  listen: 127.0.0.1:8930
+  open_browser: false
+
+paths:
+  hosts_file: hosts.yaml
+  web_dir: embedded
+  scripts_dir: scripts/remote
+
+ui:
+  title: SSH GUI
+  default_language: zh-CN
+  default_theme: light

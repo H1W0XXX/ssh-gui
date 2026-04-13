@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主机管理</title>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("uiTheme") || "light";
+        document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <style>
+    html { background: #f4f6f8; color-scheme: light; }
+    html[data-theme="dark"] { background: #0f1720; color-scheme: dark; }
+    body { margin: 0; background: transparent; color: inherit; visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/hosts.css">
+</head>
+<body data-page="hosts">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">主机管理</p>
+          <h1>连接入口与能力探测</h1>
+        </div>
+        <button class="ghost-button" id="refreshHostsBtn">刷新主机列表</button>
+      </header>
+      <section class="grid two-columns">
+        <article class="panel">
+          <h2>主机列表</h2>
+          <div id="hostList" class="stack"></div>
+        </article>
+        <article class="panel">
+          <h2>能力检测</h2>
+          <div id="hostDetail" class="stack detail-block"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/hosts.js"></script>
+</body>
+</html>

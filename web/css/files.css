@@ -1,0 +1,17 @@
+#fileEntries {
+  display: grid;
+  gap: 10px;
+}
+
+.favorite-paths {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.favorite-paths::before {
+  content: "收藏路径";
+  color: var(--muted);
+  font-size: 12px;
+  align-self: center;
+  white-space: nowrap;
+}

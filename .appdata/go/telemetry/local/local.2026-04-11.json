@@ -1,0 +1,83 @@
+{
+ "Week": "2026-04-11",
+ "LastWeek": "",
+ "X": 0.6065571853528613,
+ "Programs": [
+  {
+   "Program": "cmd/asm",
+   "Version": "go1.26.1",
+   "GoVersion": "go1.26.1",
+   "GOOS": "windows",
+   "GOARCH": "amd64",
+   "Counters": {},
+   "Stacks": {}
+  },
+  {
+   "Program": "cmd/compile",
+   "Version": "go1.26.1",
+   "GoVersion": "go1.26.1",
+   "GOOS": "windows",
+   "GOARCH": "amd64",
+   "Counters": {
+    "compile/flag:buildid": 29,
+    "compile/flag:c": 29,
+    "compile/flag:complete": 29,
+    "compile/flag:embedcfg": 5,
+    "compile/flag:goversion": 29,
+    "compile/flag:importcfg": 29,
+    "compile/flag:lang": 29,
+    "compile/flag:nolocalimports": 29,
+    "compile/flag:o": 29,
+    "compile/flag:p": 29,
+    "compile/flag:pack": 29,
+    "compile/flag:std": 1,
+    "compile/flag:trimpath": 29,
+    "compile/invocations": 38
+   },
+   "Stacks": {}
+  },
+  {
+   "Program": "cmd/go",
+   "Version": "go1.26.1",
+   "GoVersion": "go1.26.1",
+   "GOOS": "windows",
+   "GOARCH": "amd64",
+   "Counters": {
+    "go/build/flag:o": 9,
+    "go/buildcache/hit": 1947,
+    "go/buildcache/miss": 37,
+    "go/buildcache/stdlib-recompiled": 1,
+    "go/cgo:enabled": 9,
+    "go/goroot:other": 9,
+    "go/invocations": 9,
+    "go/mode:module": 9,
+    "go/platform/host/windows/build:19045": 9,
+    "go/platform/host/windows/major-version:10": 9,
+    "go/platform/host/windows/version:10-0": 9,
+    "go/platform/target/goamd64:v1": 9,
+    "go/platform/target/goarch:amd64": 9,
+    "go/platform/target/goos:windows": 9,
+    "go/subcommand:build": 9
+   },
+   "Stacks": {}
+  },
+  {
+   "Program": "cmd/link",
+   "Version": "go1.26.1",
+   "GoVersion": "go1.26.1",
+   "GOOS": "windows",
+   "GOARCH": "amd64",
+   "Counters": {
+    "link/flag:X": 8,
+    "link/flag:buildid": 8,
+    "link/flag:buildmode": 8,
+    "link/flag:extld": 8,
+    "link/flag:importcfg": 8,
+    "link/flag:o": 8,
+    "link/invocations": 17
+   },
+   "Stacks": {}
+  }
+ ],
+ "Config": "v0.0.0-0"
+}

@@ -1,0 +1,36 @@
+# Go caches
+.gocache/
+.gomodcache/
+.gotelemetry/
+
+# Build outputs
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.log
+
+# Local release artifacts
+release-test/
+release-auto-create/
+*.zip
+
+# Local reference material
+抄作业/
+*.txt
+
+# Runtime data and local host configs
+hosts.yaml
+configs/hosts.yaml
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

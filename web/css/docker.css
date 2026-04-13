@@ -1,0 +1,157 @@
+#imageTable,
+#containerTable {
+  overflow: auto;
+}
+
+#loadDockerBtn {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.docker-grid {
+  margin-bottom: 18px;
+}
+
+.docker-ops-panel {
+  padding-bottom: 16px;
+}
+
+.docker-ops-stack {
+  gap: 10px;
+}
+
+.docker-status {
+  min-height: 20px;
+}
+
+.docker-ops-panel .toolbar {
+  flex-wrap: wrap;
+}
+
+.docker-ops-panel .toolbar input {
+  flex: 1 1 320px;
+  min-width: 260px;
+}
+
+.docker-ops-panel .toolbar button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.docker-inspect {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  min-height: 108px;
+}
+
+.docker-browser-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.docker-browser-list,
+.docker-browser-preview {
+  min-width: 0;
+}
+
+.docker-file-entries {
+  display: grid;
+  gap: 8px;
+  max-height: 480px;
+  overflow: auto;
+}
+
+.docker-file-entry {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-alt);
+}
+
+.docker-file-entry.is-active {
+  border-color: rgba(15, 108, 189, 0.45);
+  background: var(--accent-soft);
+}
+
+.docker-file-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.docker-file-entry-title {
+  min-width: 0;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.docker-file-entry-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.docker-file-entry button {
+  padding: 5px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.docker-file-preview {
+  min-height: 320px;
+  max-height: 480px;
+  overflow: auto;
+  margin: 0;
+  padding: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.docker-container-table tbody tr {
+  cursor: pointer;
+}
+
+.docker-container-table tbody tr.is-active {
+  background: var(--docker-row-active);
+}
+
+.docker-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.docker-actions .ghost-button {
+  padding: 7px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.docker-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.docker-filter-toggle input {
+  width: auto;
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .docker-actions {
+    flex-wrap: wrap;
+  }
+
+  .docker-browser-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --panel-alt: #f8fbff;
+  --text: #17212b;
+  --muted: #5f6f81;
+  --line: #d7e0e8;
+  --accent: #0f6cbd;
+  --accent-soft: #e8f2fb;
+  --shadow: 0 16px 40px rgba(26, 45, 72, 0.08);
+  --radius: 18px;
+  --page-radial: #dff0ff;
+  --page-top: #f8fbfe;
+  --page-bottom: var(--bg);
+  --float-surface: rgba(255, 255, 255, 0.92);
+  --float-panel: rgba(255, 255, 255, 0.96);
+  --input-bg: #ffffff;
+  --code-bg: #f2f6fa;
+  --terminal-frame-bg: linear-gradient(180deg, #0f1720, #16222f);
+  --terminal-frame-border: #213448;
+  --terminal-empty: #9fb3c8;
+  --warn-border: rgba(194, 106, 0, 0.25);
+  --warn-bg: rgba(194, 106, 0, 0.09);
+  --warn-text: #9c5a04;
+  --docker-row-active: rgba(50, 100, 180, 0.08);
+  --tunnel-node-bg: linear-gradient(180deg, #ffffff, #f5f8fb);
+  --tunnel-node-local-bg: linear-gradient(180deg, #fffaf1, #fff3dd);
+  --tunnel-diagram-bg: rgba(15, 108, 189, 0.04);
+  --tunnel-diagram-border: rgba(15, 108, 189, 0.12);
+  --tunnel-arrow-start: rgba(15, 108, 189, 0.2);
+  --tunnel-arrow-end: rgba(15, 108, 189, 0.9);
+  --tunnel-arrow-color: #0f6cbd;
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1720;
+  --panel: #18232e;
+  --panel-alt: #1d2a36;
+  --text: #e3edf8;
+  --muted: #9ab0c4;
+  --line: #2c3c4d;
+  --accent: #78b7ff;
+  --accent-soft: rgba(120, 183, 255, 0.16);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+  --page-radial: rgba(67, 122, 173, 0.26);
+  --page-top: #13202b;
+  --page-bottom: var(--bg);
+  --float-surface: rgba(21, 31, 41, 0.92);
+  --float-panel: rgba(21, 31, 41, 0.97);
+  --input-bg: #121b24;
+  --code-bg: #111922;
+  --terminal-frame-bg: linear-gradient(180deg, #0c1218, #111a23);
+  --terminal-frame-border: #304455;
+  --terminal-empty: #92a9c0;
+  --warn-border: rgba(240, 165, 74, 0.28);
+  --warn-bg: rgba(240, 165, 74, 0.12);
+  --warn-text: #f0c37a;
+  --docker-row-active: rgba(120, 183, 255, 0.12);
+  --tunnel-node-bg: linear-gradient(180deg, #202d39, #18222c);
+  --tunnel-node-local-bg: linear-gradient(180deg, #3a2b18, #2b2012);
+  --tunnel-diagram-bg: rgba(120, 183, 255, 0.08);
+  --tunnel-diagram-border: rgba(120, 183, 255, 0.14);
+  --tunnel-arrow-start: rgba(120, 183, 255, 0.18);
+  --tunnel-arrow-end: rgba(120, 183, 255, 0.92);
+  --tunnel-arrow-color: #78b7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top right, var(--page-radial) 0, transparent 24%),
+    linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
+  color: var(--text);
+}
+
+body.page-ready {
+  visibility: visible;
+}
+
+body[data-page="files"]:not(.page-data-ready),
+body[data-page="tunnels"]:not(.page-data-ready) {
+  visibility: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

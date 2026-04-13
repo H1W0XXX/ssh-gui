@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>监控</title>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("uiTheme") || "light";
+        document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <style>
+    html { background: #f4f6f8; color-scheme: light; }
+    html[data-theme="dark"] { background: #0f1720; color-scheme: dark; }
+    body { margin: 0; background: transparent; color: inherit; visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/monitor.css">
+</head>
+<body data-page="monitor">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">系统监控</p>
+          <h1>CPU、内存、磁盘与网络快照</h1>
+        </div>
+      </header>
+      <div class="metric-select-store" hidden>
+        <select id="monitorMountSelect"></select>
+        <select id="monitorIfaceSelect"></select>
+      </div>
+      <section class="panel toolbar">
+        <select id="monitorHostSelect"></select>
+        <button id="loadMetricsBtn">抓取快照</button>
+      </section>
+      <section class="panel">
+        <div class="panel-header-row monitor-controls-row">
+          <h2>监控概览</h2>
+        </div>
+        <section id="metricCards" class="metrics-grid"></section>
+      </section>
+      <section id="gpuSection" class="gpu-section" hidden>
+        <header class="page-header gpu-header">
+          <div>
+            <p class="eyebrow">NVIDIA GPU</p>
+            <h2>显存占用与 GPU 利用率</h2>
+          </div>
+        </header>
+        <section id="gpuCards" class="metrics-grid"></section>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/monitor.js"></script>
+</body>
+</html>

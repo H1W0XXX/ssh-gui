@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>终端</title>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem("uiTheme") || "light";
+        document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <style>
+    html { background: #f4f6f8; color-scheme: light; }
+    html[data-theme="dark"] { background: #0f1720; color-scheme: dark; }
+    body { margin: 0; background: transparent; color: inherit; visibility: hidden; }
+  </style>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/terminal.css">
+  <link rel="stylesheet" href="/vendor/xterm/xterm.css">
+</head>
+<body data-page="terminal">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">SSH 终端</p>
+          <h1>多标签会话与终端下方监控</h1>
+        </div>
+      </header>
+      <section class="panel toolbar terminal-toolbar">
+        <select id="terminalHostSelect"></select>
+        <button id="newTerminalBtn">新建终端</button>
+        <label class="terminal-toggle">
+          <input id="terminalHighlightToggle" type="checkbox" checked>
+          <span>智能高亮</span>
+        </label>
+        <select id="pasteModeSelect">
+          <option value="right">鼠标右键粘贴</option>
+          <option value="middle">鼠标中键粘贴</option>
+          <option value="none">关闭鼠标粘贴</option>
+        </select>
+        <span class="muted" id="terminalHint">快捷键：Shift+Insert 粘贴，Ctrl+C 发送中断，选中文字后右键复制</span>
+      </section>
+      <section class="workbench">
+        <aside class="panel file-panel">
+          <div class="panel-header-row">
+            <h2>远端文件</h2>
+            <span class="muted" id="filePaneHostLabel"></span>
+          </div>
+          <div class="toolbar compact-toolbar">
+            <input id="filePathInput" value="/" placeholder="远端路径">
+            <button id="openDirBtn">打开</button>
+            <button id="upDirBtn" class="ghost-button">上级</button>
+          </div>
+          <div id="fileFavoritePaths" class="toolbar compact-toolbar favorite-paths" hidden></div>
+          <div class="toolbar compact-toolbar">
+            <button id="uploadFileBtn" class="ghost-button">上传文件</button>
+            <button id="uploadFolderBtn" class="ghost-button">上传文件夹</button>
+          </div>
+          <input id="uploadFilesInput" type="file" multiple hidden>
+          <input id="uploadFolderInput" type="file" webkitdirectory directory multiple hidden>
+          <div id="fileTransferStatus" class="muted file-transfer-status"></div>
+          <div id="fileEntries" class="file-entries"></div>
+          <div class="panel file-preview">
+            <div class="panel-header-row">
+              <h3>文件预览</h3>
+              <button id="downloadSelectedBtn" class="ghost-button">下载当前项</button>
+            </div>
+            <pre id="filePreview" class="file-preview-body">选择一个文件可预览文本，目录会下载为 tar.gz。</pre>
+          </div>
+        </aside>
+        <section class="terminal-stack">
+          <div class="metric-select-store" hidden>
+            <select id="terminalMountSelect"></select>
+            <select id="terminalIfaceSelect"></select>
+          </div>
+          <section class="panel">
+            <div id="terminalTabs" class="terminal-tabs"></div>
+            <div id="terminalFrame" class="terminal-frame">
+              <div id="terminalStage" class="terminal-stage"></div>
+            </div>
+          </section>
+          <section class="panel terminal-monitor-panel">
+            <div class="panel-header-row terminal-monitor-header">
+              <h2>终端下方监控</h2>
+              <div class="toolbar compact-toolbar terminal-monitor-controls">
+                <button id="reloadTerminalMetricsBtn" class="ghost-button">刷新</button>
+              </div>
+            </div>
+            <section class="metrics-grid" id="terminalMetrics"></section>
+            <section id="terminalGpuSection" class="gpu-section" hidden>
+              <div class="panel-header-row">
+                <h2>NVIDIA GPU</h2>
+                <span class="muted">显存占用与 GPU 利用率</span>
+              </div>
+              <section class="metrics-grid" id="terminalGpuMetrics"></section>
+            </section>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="/vendor/xterm/xterm.js"></script>
+  <script src="/vendor/xterm/addon-fit.js"></script>
+  <script type="module" src="/js/terminal.js"></script>
+</body>
+</html>
